@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Juego de memoria accesible para niños con baja visión — cartas grandes, alto contraste, sonidos y narración por voz.">
+    <title>Juego de Memoria — Accesible</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- SKIP LINK — para lectores de pantalla                        -->
+    <!-- ============================================================ -->
+    <a href="#juego" class="skip-link" aria-label="Saltar al juego">Saltar al juego</a>
+
+    <!-- ============================================================ -->
+    <!-- HEADER                                                       -->
+    <!-- ============================================================ -->
+    <header role="banner">
+        <h1>Juego de Memoria</h1>
+        <p id="mensaje-estado" aria-live="polite" role="status">Encuentra los pares iguales</p>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- PANEL DE ACCESIBILIDAD                                       -->
+    <!-- ============================================================ -->
+    <section id="panel-accesibilidad" aria-label="Opciones de accesibilidad">
+        <h2>⚙️ Opciones</h2>
+
+        <div class="opcion">
+            <label for="tamano-cartas">Tamaño de cartas:</label>
+            <input type="range" id="tamano-cartas" min="120" max="280" value="170" step="10"
+                   aria-valuemin="120" aria-valuemax="280" aria-valuenow="170">
+            <span id="tamano-valor">170px</span>
+        </div>
+
+        <div class="opcion">
+            <label>
+                <input type="checkbox" id="alto-contraste" role="switch">
+                Alto contraste
+            </label>
+        </div>
+
+        <div class="opcion">
+            <label for="modo-daltonismo">Modo daltonismo:</label>
+            <select id="modo-daltonismo">
+                <option value="ninguno">Ninguno</option>
+                <option value="deuteranopia">Deuteranopia (rojo-verde)</option>
+                <option value="protanopia">Protanopia (rojo-verde)</option>
+                <option value="tritanopia">Tritanopia (azul-amarillo)</option>
+            </select>
+        </div>
+
+        <div class="opcion">
+            <label>
+                <input type="checkbox" id="sonido-activado" checked role="switch">
+                Sonidos
+            </label>
+        </div>
+
+        <div class="opcion">
+            <label>
+                <input type="checkbox" id="voz-activada" role="switch">
+                Narración por voz
+            </label>
+        </div>
+
+        <div class="opcion">
+            <label for="velocidad-voz">Velocidad de voz:</label>
+            <input type="range" id="velocidad-voz" min="0.5" max="1.5" value="0.9" step="0.1"
+                   aria-valuemin="0.5" aria-valuemax="1.5" aria-valuenow="0.9">
+            <span id="velocidad-valor">0.9x</span>
+        </div>
+
+        <div class="opcion">
+            <label for="dificultad">Cantidad de cartas:</label>
+            <select id="dificultad">
+                <option value="4">4 cartas — muy fácil</option>
+                <option value="8">8 cartas — fácil</option>
+                <option value="12" selected>12 cartas — normal</option>
+            </select>
+        </div>
+
+        <div class="opcion">
+            <label for="tema">Tema de cartas:</label>
+            <select id="tema">
+                <option value="animales">Animales</option>
+                <option value="frutas">Frutas</option>
+                <option value="formas">Formas y colores</option>
+                <option value="numeros">Números</option>
+                <option value="letras">Letras</option>
+            </select>
+        </div>
+
+        <button id="nuevo-juego" class="btn-grande">🔄 Nuevo juego</button>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PANTALLA DE VICTORIA                                         -->
+    <!-- ============================================================ -->
+    <div id="victoria-overlay" class="victoria-overlay oculto" role="dialog" aria-modal="true" aria-label="¡Ganaste!">
+        <div class="victoria-contenido">
+            <h2 id="victoria-texto">🎉 ¡Lo lograste!</h2>
+            <p id="victoria-puntaje"></p>
+            <button id="jugar-otra-vez" class="btn-grande" autofocus>Jugar otra vez</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ÁREA DE JUEGO                                               -->
+    <!-- ============================================================ -->
+    <main id="juego" aria-label="Tablero de juego de memoria">
+        <div id="tablero" class="tablero" role="grid" aria-label="Cartas de memoria"></div>
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- MARCADOR                                                    -->
+    <!-- ============================================================ -->
+    <footer role="contentinfo" aria-label="Marcador">
+        <div class="marcador">
+            <div class="marcador-item">
+                <span class="marcador-etiqueta">Pares</span>
+                <span id="contador-pares" class="marcador-valor" aria-live="polite">0</span>
+            </div>
+            <div class="marcador-item">
+                <span class="marcador-etiqueta">Intentos</span>
+                <span id="contador-intentos" class="marcador-valor" aria-live="polite">0</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

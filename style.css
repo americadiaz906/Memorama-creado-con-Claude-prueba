@@ -1,0 +1,521 @@
+/* ================================================================
+   JUEGO DE MEMORIA ACCESIBLE — style.css
+   Adaptado para niños con baja visión:
+   - Cartas grandes (150px+)
+   - Alto contraste activable
+   - Foco de teclado muy visible
+   - Tipografía grande y clara
+   - Modos de daltonismo
+   ================================================================ */
+
+/* ========================================== */
+/* VARIABLES CSS (modo normal)               */
+/* ========================================== */
+:root {
+    --fondo: #f5f0e8;
+    --fondo-carta: #3a7bd5;
+    --fondo-carta-volteada: #ffffff;
+    --fondo-carta-acertada: #4caf50;
+    --borde-carta: #1a1a2e;
+    --texto-carta: #1a1a2e;
+    --texto: #1a1a2e;
+    --fondo-panel: #ffffff;
+    --borde-grueso: #000000;
+    --sombra: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --foco-color: #FF6600;
+    --foco-ancho: 6px;
+    --tamano-carta: 170px;
+    --tamano-fuente-carta: 4rem;
+    --tamano-fuente: 1.2rem;
+    --tamano-fuente-grande: 1.6rem;
+    --escala-carta: 1;
+    --fondo-carta-b: #49a8e0;
+}
+
+/* ========================================== */
+/* MODO ALTO CONTRASTE                        */
+/* ========================================== */
+body.alto-contraste {
+    --fondo: #000000;
+    --fondo-carta: #FFFF00;
+    --fondo-carta-volteada: #FFFFFF;
+    --fondo-carta-acertada: #00FF00;
+    --borde-carta: #FFFFFF;
+    --texto-carta: #000000;
+    --texto: #FFFFFF;
+    --fondo-panel: #1a1a1a;
+    --borde-grueso: #FFFF00;
+    --sombra: 0 0 0 6px #FFCC00;
+    --foco-color: #FFCC00;
+    --foco-ancho: 8px;
+    --fondo-carta-b: #FFAA00;
+}
+
+/* ========================================== */
+/* MODOS DALTONISMO                           */
+/* ========================================== */
+body.modo-deuteranopia {
+    --fondo-carta: #3a7bd5;
+    --fondo-carta-acertada: #ffe066;
+    --fondo-carta-b: #5a8fd9;
+}
+
+body.modo-protanopia {
+    --fondo-carta: #607090;
+    --fondo-carta-acertada: #ffe066;
+    --fondo-carta-b: #7088a0;
+}
+
+body.modo-tritanopia {
+    --fondo-carta: #e05555;
+    --fondo-carta-acertada: #66cccc;
+    --fondo-carta-b: #e86868;
+}
+
+/* ========================================== */
+/* RESET Y BASE                               */
+/* ========================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 18px;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-size: var(--tamano-fuente);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* ========================================== */
+/* SKIP LINK — accesible solo al foco         */
+/* ========================================== */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 20px;
+    background: var(--foco-color);
+    color: #000;
+    padding: 15px 25px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-radius: 0 0 10px 10px;
+    z-index: 1000;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ========================================== */
+/* HEADER                                     */
+/* ========================================== */
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin: 0 0 8px 0;
+    color: var(--texto);
+}
+
+#mensaje-estado {
+    font-size: var(--tamano-fuente-grande);
+    min-height: 2.2em;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* ========================================== */
+/* PANEL DE ACCESIBILIDAD                     */
+/* ========================================== */
+#panel-accesibilidad {
+    background: var(--fondo-panel);
+    border: 4px solid var(--borde-grueso);
+    border-radius: 18px;
+    padding: 25px 30px;
+    margin-bottom: 35px;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: var(--sombra);
+    transition: all 0.3s;
+}
+
+#panel-accesibilidad h2 {
+    margin: 0 0 20px 0;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+/* Cada fila de opción ocupa su propia línea */
+.opcion {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.opcion label {
+    font-size: 1.15rem;
+    font-weight: 600;
+    min-width: 170px;
+}
+
+/* Switch visual para checkboxes */
+input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    accent-color: var(--foco-color);
+    cursor: pointer;
+    margin: 0;
+}
+
+select {
+    font-size: 1.1rem;
+    padding: 8px 14px;
+    border: 3px solid var(--borde-grueso);
+    border-radius: 10px;
+    background: var(--fondo-carta-volteada);
+    color: var(--texto-carta);
+    cursor: pointer;
+    min-width: 200px;
+}
+
+/* Range slider gigante para fácil manejo */
+input[type="range"] {
+    width: 180px;
+    height: 14px;
+    accent-color: var(--foco-color);
+    cursor: pointer;
+}
+
+/* Botón grande */
+.btn-grande {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 18px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border: 4px solid var(--borde-grueso);
+    border-radius: 14px;
+    background: var(--foco-color);
+    color: #000;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-grande:hover,
+.btn-grande:focus {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 8px rgba(255, 102, 0, 0.4);
+    outline: none;
+}
+
+.btn-grande:active {
+    transform: scale(0.96);
+}
+
+/* ========================================== */
+/* TABLERO DE JUEGO                           */
+/* ========================================== */
+.tablero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    max-width: 1100px;
+    padding: 20px;
+}
+
+/* ========================================== */
+/* CARTAS                                     */
+/* ========================================== */
+.card {
+    width: var(--tamano-carta);
+    height: var(--tamano-carta);
+    perspective: 600px;
+    cursor: pointer;
+    transition: width 0.3s, height 0.3s;
+}
+
+/* Contenedor interno para el flip 3D */
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease;
+    transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Caras de la carta */
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    border: 4px solid var(--borde-carta);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--sombra);
+    transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+/* Cara trasera — boca abajo */
+.card-back {
+    background: var(--fondo-carta);
+    font-size: 2.5rem;
+    color: #fff;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+/* Líneas decorativas para reconocer que es una carta */
+.card-back::after {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 3px dashed rgba(255,255,255,0.5);
+    border-radius: 12px;
+}
+
+/* Cara frontal */
+.card-front {
+    background: var(--fondo-carta-volteada);
+    transform: rotateY(180deg);
+    font-size: var(--tamano-fuente-carta);
+    color: var(--texto-carta);
+    user-select: none;
+    font-weight: bold;
+}
+
+/* Carta con imagen */
+.card-front img {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* Carta acertada — matched */
+.card.matched {
+    cursor: default;
+}
+
+.card.matched .card-front {
+    background: var(--fondo-carta-acertada);
+    border-color: #00aa00;
+    animation: celebrar 0.6s ease;
+}
+
+/* Carta acertada boca abajo también cambia */
+.card.matched .card-back {
+    background: var(--fondo-carta-acertada);
+    opacity: 0.7;
+}
+
+@keyframes celebrar {
+    0%   { transform: rotateY(180deg) scale(1); }
+    40%  { transform: rotateY(180deg) scale(1.2); }
+    100% { transform: rotateY(180deg) scale(1); }
+}
+
+/* Carta con error — par no coincide */
+.card.error .card-inner {
+    animation: vibrar 0.3s ease;
+}
+
+@keyframes vibrar {
+    0%, 100% { transform: rotateY(180deg) translateX(0); }
+    25%  { transform: rotateY(180deg) translateX(-12px); }
+    75%  { transform: rotateY(180deg) translateX(12px); }
+}
+
+/* ========================================== */
+/* FOCO DE TECLADO — MUY VISIBLE              */
+/* ========================================== */
+.card:focus,
+.card:focus-visible {
+    outline: none;
+}
+
+.card:focus .card-front,
+.card:focus .card-back,
+.card:focus-visible .card-front,
+.card:focus-visible .card-back {
+    outline: var(--foco-ancho) solid var(--foco-color);
+    outline-offset: 5px;
+    box-shadow: 0 0 20px rgba(255, 102, 0, 0.7);
+    z-index: 2;
+}
+
+/* ========================================== */
+/* PANTALLA DE VICTORIA                       */
+/* ========================================== */
+.victoria-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 500;
+    animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.victoria-contenido {
+    background: var(--fondo-panel);
+    border: 6px solid var(--borde-grueso);
+    border-radius: 24px;
+    padding: 50px 40px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 0 60px rgba(255, 204, 0, 0.5);
+    animation: saltar 0.5s ease;
+}
+
+@keyframes saltar {
+    0%   { transform: scale(0.3); opacity: 0; }
+    60%  { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.victoria-contenido h2 {
+    font-size: 3rem;
+    margin: 0 0 15px 0;
+}
+
+.victoria-contenido p {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* ========================================== */
+/* MARCADOR                                   */
+/* ========================================== */
+footer {
+    margin-top: 35px;
+    width: 100%;
+    max-width: 700px;
+}
+
+.marcador {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    background: var(--fondo-panel);
+    border: 4px solid var(--borde-grueso);
+    border-radius: 18px;
+    padding: 20px 40px;
+    box-shadow: var(--sombra);
+}
+
+.marcador-item {
+    text-align: center;
+}
+
+.marcador-etiqueta {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.marcador-valor {
+    display: block;
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--foco-color);
+}
+
+/* ========================================== */
+/* RESPONSIVE                                 */
+/* ========================================== */
+@media (max-width: 700px) {
+    #panel-accesibilidad {
+        padding: 18px;
+    }
+
+    .opcion {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .opcion label {
+        min-width: auto;
+    }
+
+    .tablero {
+        gap: 14px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .victoria-contenido {
+        padding: 30px 20px;
+    }
+
+    .victoria-contenido h2 {
+        font-size: 2rem;
+    }
+
+    .marcador {
+        gap: 30px;
+        padding: 15px 25px;
+    }
+}
+
+/* ========================================== */
+/* PREFERENCIAS DEL SISTEMA                   */
+/* ========================================== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fondo: #1a1a2e;
+        --fondo-panel: #16213e;
+        --texto: #e0e0e0;
+    }
+}
